@@ -1,0 +1,25 @@
+settings:
+  hitstepsAnalytics.enabled:
+    label: Enable Hitsteps Analytics
+    description: Add the Hitsteps tracker to eligible public HTML pages for this site.
+    type: bool
+    default: false
+  hitstepsAnalytics.siteCode:
+    label: Hitsteps site code
+    description: Enter the 32-character hexadecimal site code from Hitsteps.
+    type: string
+    default: ''
+  hitstepsAnalytics.consentMode:
+    label: Consent manager mode
+    description: Choose the installed consent manager integration. None loads the tracker normally.
+    type: string
+    enum:
+      none: None
+      dp_cookieconsent: dp_cookieconsent category
+      we_cookie_consent: we_cookie_consent / Klaro service
+    default: none
+  hitstepsAnalytics.consentValue:
+    label: Consent category or service name
+    description: Category for dp_cookieconsent, or exact service name configured in Klaro.
+    type: string
+    default: ''

@@ -1,0 +1,52 @@
+{
+    "name": "hitsteps/typo3-analytics",
+    "version": "1.0.0",
+    "description": "Real-time visitor analytics and heatmaps for your TYPO3 site.",
+    "type": "typo3-cms-extension",
+    "keywords": [
+        "typo3",
+        "cms",
+        "extension",
+        "analytics",
+        "web analytics",
+        "real-time",
+        "visitors",
+        "heatmaps",
+        "hitsteps"
+    ],
+    "homepage": "https://www.hitsteps.com/",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Hitsteps",
+            "homepage": "https://www.hitsteps.com/"
+        }
+    ],
+    "support": {
+        "email": "support@hitsteps.com",
+        "docs": "https://www.hitsteps.com/",
+        "issues": "https://github.com/Hitsteps/typo3-analytics/issues",
+        "source": "https://github.com/Hitsteps/typo3-analytics"
+    },
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^13.4",
+        "typo3/cms-frontend": "^13.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hitsteps\\Typo3Analytics\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "hitsteps_analytics"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
+    }
+}
