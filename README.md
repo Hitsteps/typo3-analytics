@@ -17,9 +17,24 @@ composer require hitsteps/typo3-analytics
 Add the **Hitsteps Analytics** site set to your TYPO3 site configuration. In Site Management, open the site settings and configure:
 
 - **Enable Hitsteps Analytics**: enabled
-- **Hitsteps site code**: the 32-character hexadecimal code shown in your Hitsteps account
+- **Hitsteps site code**: the 32-character hexadecimal site code. During Hitsteps Setup, open the tracking-code page for this site. **Copy code** copies the full snippet; use the 32 characters after `code=`. **Copy API key** copies the 37-character key; use its first 32 characters. With dashboard access, the **Tracking Code** section shows the same values.
+
+Flush the site caches so the new settings apply:
+
+```sh
+vendor/bin/typo3 cache:flush
+```
 
 The extension adds one asynchronous Hitsteps loader before the closing `</head>` on successful public HTML GET pages. Backend, API/JSON, error, non-HTML, disabled and invalid-code responses are left unchanged. Existing Hitsteps loaders on either the current or legacy host are detected to avoid adding a duplicate.
+
+## Verify your first visit
+
+1. Open one public page of your site in a private window. Follow your site's consent settings: with **dp_cookieconsent** or **we_cookie_consent / Klaro**, allow the configured category or service first. In those opt-in modes, no request to Hitsteps starts before that choice.
+2. Finding `hitsteps.dev` in the page source shows that the script was added; it does not confirm a counted visit. **Code found. Waiting for your first recorded visit…** means the script was detected, not yet counted.
+3. Check that Hitsteps recorded your visit:
+   - If your dashboard is available, open the live dashboard and look for your visit.
+   - If your dashboard is locked and you signed up directly within the last seven days, return to the Hitsteps Setup tracking-code page and look under **Verify installation** for **First visit recorded**.
+   - If the seven-day setup window has passed and your dashboard is locked, follow the access steps in Hitsteps, then make a fresh visit and check the dashboard.
 
 ## Uninstall
 
@@ -37,7 +52,7 @@ The site set includes an optional consent-manager mode. **None** (the default) l
 
 ## Try Hitsteps
 
-[Start a Hitsteps trial](https://www.hitsteps.com/register.php?utm_source=typo3&utm_medium=extension&utm_campaign=typo3_ter) to explore visitor analytics, heatmaps and session recordings for your site.
+[Create a Hitsteps account](https://www.hitsteps.com/register.php?utm_source=typo3&utm_medium=extension&utm_campaign=typo3_ter) to explore visitor analytics, heatmaps and session recordings for your site.
 
 ## Configuration without the Site Settings editor
 
